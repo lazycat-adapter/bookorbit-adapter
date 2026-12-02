@@ -1,0 +1,39 @@
+version: 2
+source:
+    kind: git
+    version: 3.11.0
+    ref: refs/tags/v3.11.0
+    revision: 17ffd73efc41bfe7d471204799f5e4462a7c1b03
+    tag: v3.11.0
+fingerprint: sha256:c8b1b0c103f93e744294f97b3a64551dea701d232aba093b5b950dc537be2a8b
+status: submitted
+images:
+    - id: bookorbit
+      source_ref: ghcr.io/bookorbit/bookorbit:3.11.0@sha256:29eac8b67190d0b5f0acf09ccb5b3be6217289e39d09e203040ce87b8fc12256
+      source_digest: sha256:29eac8b67190d0b5f0acf09ccb5b3be6217289e39d09e203040ce87b8fc12256
+      runtime_ref: registry.lazycat.cloud/peter/bookorbit/bookorbit:e3bad0437e51c8ec
+    - id: postgres
+      source_ref: docker.io/pgvector/pgvector:pg18@sha256:4bdc16048580b56345bca441bffe8d9b45dd2f5d76963808c853df1661df6e00
+      source_digest: sha256:4bdc16048580b56345bca441bffe8d9b45dd2f5d76963808c853df1661df6e00
+      runtime_ref: registry.lazycat.cloud/peter/pgvector/pgvector:57c4693d97aa12c5
+application:
+    package: cloud.lazycat.app.bookorbit
+    version: 3.11.0
+    lpk_sha256: c1e3312910fb92a9b9dfbb2e97370917244401987e77201f4f93af0552d27cba
+    changelog: 首次适配 BookOrbit 3.11.0，支持个人书库、密码自动登录、网盘文件选择及 OPDS 阅读器。
+packaged_at: 2026-12-02T07:53:31.284162546Z
+reviews:
+    - id: 24588
+      source:
+        kind: git
+        version: 3.11.0
+        ref: refs/tags/v3.11.0
+        revision: 17ffd73efc41bfe7d471204799f5e4462a7c1b03
+        tag: v3.11.0
+      fingerprint: sha256:c8b1b0c103f93e744294f97b3a64551dea701d232aba093b5b950dc537be2a8b
+      application_version: 3.11.0
+      lpk_sha256: c1e3312910fb92a9b9dfbb2e97370917244401987e77201f4f93af0552d27cba
+      status: waiting
+      created_at: 2026-12-02T07:56:37.076Z
+      submitted_at: 2026-12-02T07:56:37.049405869Z
+      checked_at: 2026-12-02T07:56:37.049407009Z

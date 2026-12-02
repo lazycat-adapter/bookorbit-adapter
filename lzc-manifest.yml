@@ -1,0 +1,144 @@
+application:
+  subdomain: bookorbit2
+  multi_instance: false
+  public_path:
+    - /api/v1/opds
+    - '!/api/v1/opds-users'
+  routes:
+    - /=http://bookorbit:3000/
+  injects:
+    - id: bookorbit-setup-admin
+      'on': request
+      auth_required: true
+      when:
+        - /api/v1/auth/setup
+      do:
+        - src: file:///lzcapp/pkg/content/setup-access.js
+    - id: bookorbit-password-request
+      'on': request
+      auth_required: true
+      when:
+        - /api/v1/auth/setup
+        - /api/v1/auth/register
+        - /api/v1/auth/login
+        - /api/v1/auth/change-password
+      do:
+        - src: file:///lzcapp/pkg/content/auth-request.js
+    - id: bookorbit-password-response
+      'on': response
+      auth_required: true
+      when:
+        - /api/v1/auth/setup
+        - /api/v1/auth/register
+        - /api/v1/auth/login
+        - /api/v1/auth/change-password
+      do:
+        - src: file:///lzcapp/pkg/content/auth-response.js
+    - id: bookorbit-password-login
+      'on': browser
+      auth_required: true
+      when:
+        - /*
+      unless:
+        - /api/*
+        - /__lazycat_file_bridge/*
+        - /_lzc/*
+      do:
+        - src: file:///lzcapp/pkg/content/auth-login.js
+    - id: lazycat-file-bridge
+      'on': request
+      auth_required: true
+      when:
+        - /__lazycat_file_bridge/*
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/file-bridge.js
+          params:
+            appDomain: '{{ .S.AppDomain }}'
+            boxDomain: '{{ .S.BoxDomain }}'
+    - id: bookorbit-files-frame
+      'on': response
+      auth_required: true
+      when:
+        - /*
+      unless:
+        - /api/*
+        - /__lazycat_file_bridge/*
+        - /_lzc/*
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/file-picker-csp.js
+          params:
+            boxDomain: '{{ .S.BoxDomain }}'
+    - id: open-save-chooser
+      'on': browser
+      auth_required: true
+      when:
+        - /*
+      unless:
+        - /api/*
+        - /__lazycat_file_bridge/*
+        - /_lzc/*
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          params:
+            locale: auto
+            diskRoot: /_lzc/files/home
+            fileBridgeRoot: /__lazycat_file_bridge
+            hooks:
+              fileSystemAccess: true
+              fileInput: true
+              downloadAnchor: true
+services:
+  bookorbit:
+    # upstream: ghcr.io/bookorbit/bookorbit:3.11.0@sha256:29eac8b67190d0b5f0acf09ccb5b3be6217289e39d09e203040ce87b8fc12256
+    image: registry.lazycat.cloud/peter/bookorbit/bookorbit:e3bad0437e51c8ec
+    depends_on:
+      - postgres
+    command: sh /lzcapp/pkg/content/start-bookorbit.sh
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=bookorbit
+      - POSTGRES_DB=bookorbit
+      - POSTGRES_PASSWORD={{ stable_secret "bookorbit_postgres" }}
+      - JWT_SECRET_FILE=/run/bookorbit-secrets/JWT_SECRET
+      - SETUP_BOOTSTRAP_TOKEN_FILE=/run/bookorbit-secrets/SETUP_BOOTSTRAP_TOKEN
+      - EMAIL_ENCRYPTION_KEY_FILE=/run/bookorbit-secrets/EMAIL_ENCRYPTION_KEY
+      - MIGRATION_ENCRYPTION_KEY_FILE=/run/bookorbit-secrets/MIGRATION_ENCRYPTION_KEY
+      - BOOK_REQUEST_ENCRYPTION_KEY_FILE=/run/bookorbit-secrets/BOOK_REQUEST_ENCRYPTION_KEY
+      - AI_ENCRYPTION_KEY_FILE=/run/bookorbit-secrets/AI_ENCRYPTION_KEY
+      - APP_URL=https://{{ .S.AppDomain }}
+      - CLIENT_URL=https://{{ .S.AppDomain }}
+      - APP_DATA_PATH=/data
+      - BOOK_DOCK_PATH=/data/book-dock
+      - LIBRARY_BROWSE_ROOT=/books
+      - PUID=1000
+      - PGID=1000
+    binds:
+      - /lzcapp/var/app-data:/data
+      - /lzcapp/var/secrets:/run/bookorbit-secrets
+      - /lzcapp/var/books:/books
+      - /lzcapp/var/book-dock:/data/book-dock
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:3000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 5
+  postgres:
+    # upstream: docker.io/pgvector/pgvector:pg18@sha256:4bdc16048580b56345bca441bffe8d9b45dd2f5d76963808c853df1661df6e00
+    image: registry.lazycat.cloud/peter/pgvector/pgvector:57c4693d97aa12c5
+    environment:
+      - POSTGRES_USER=bookorbit
+      - POSTGRES_DB=bookorbit
+      - POSTGRES_PASSWORD={{ stable_secret "bookorbit_postgres" }}
+      - PGDATA=/var/lib/postgresql/18/docker
+    binds:
+      - /lzcapp/var/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "bookorbit", "-d", "bookorbit"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10

@@ -1,0 +1,29 @@
+package: cloud.lazycat.app.bookorbit
+version: 3.11.0
+name: BookOrbit
+description: 在懒猫微服中搭建个人数字书库，集中导入、整理、阅读和管理电子书、PDF、有声书与漫画。
+homepage: https://github.com/bookorbit/bookorbit
+author: bookorbit
+license: AGPL-3.0-only
+min_os_version: 1.5.0
+unsupported_platforms:
+  - ios
+  - android
+permissions:
+  optional:
+    - net.internet
+locales:
+  zh-CN:
+    name: BookOrbit
+    description: 在懒猫微服中搭建个人数字书库，集中导入、整理、阅读和管理电子书、PDF、有声书与漫画。
+    usage: |
+      首次打开时，微服管理员在 bookorbit 服务终端执行 cat /run/bookorbit-secrets/SETUP_BOOTSTRAP_TOKEN，在初始化页面输入该令牌并创建第一个 BookOrbit 管理员账号。
+      创建书库时选择 /books。可从文件选择器导入电子书，也可在设置中启用 OPDS 并创建阅读器专用账号。
+      新包独立保存书库及账号。旧版用户可继续从原应用访问已有数据。
+  en-US:
+    name: BookOrbit
+    description: Private digital library and reading hub for organizing, importing, reading, and managing ebooks, PDFs, audiobooks, and comics.
+    usage: |
+      On first launch, use the bookorbit service terminal as the microserver administrator. Run cat /run/bookorbit-secrets/SETUP_BOOTSTRAP_TOKEN and enter that token in the setup form to create the first BookOrbit administrator.
+      Choose /books for your library and import books using the file picker. Enable OPDS in Settings and create dedicated credentials for your reader.
+      This package keeps its own library and accounts. Existing users can access their previous data in the original app.
