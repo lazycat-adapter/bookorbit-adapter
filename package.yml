@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.bookorbit
-version: 3.11.0
+version: 3.12.0
 name: BookOrbit
 description: 在懒猫微服中搭建个人数字书库，集中导入、整理、阅读和管理电子书、PDF、有声书与漫画。
 homepage: https://github.com/bookorbit/bookorbit
