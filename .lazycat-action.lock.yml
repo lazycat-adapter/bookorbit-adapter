@@ -6,7 +6,7 @@ source:
     revision: c79c0a58346e229905ce894886e9cfe1333302fc
     tag: v3.13.0
 fingerprint: sha256:8f8100c495701f63893890639ed0698565aebf296e786bfdef9b42e73ea8ddd8
-status: packaged
+status: submitted
 images:
     - id: bookorbit
       source_ref: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:44a50616d3c37cc80afd64558b519605300bb757546a158a20d627cbf5455f79
@@ -51,3 +51,17 @@ reviews:
       created_at: 2026-12-06T14:05:33.78Z
       submitted_at: 2026-12-06T14:05:33.915507534Z
       checked_at: 2026-12-07T16:25:55.500364833Z
+    - id: 25580
+      source:
+        kind: git
+        version: 3.13.0
+        ref: refs/tags/v3.13.0
+        revision: c79c0a58346e229905ce894886e9cfe1333302fc
+        tag: v3.13.0
+      fingerprint: sha256:8f8100c495701f63893890639ed0698565aebf296e786bfdef9b42e73ea8ddd8
+      application_version: 3.13.0
+      lpk_sha256: 0ba19b1d574e4e21031ae0c6ac78258f76958313fde43c8d730f057a11f241a1
+      status: waiting
+      created_at: 2026-12-17T04:03:23.181Z
+      submitted_at: 2026-12-17T04:03:23.311805319Z
+      checked_at: 2026-12-17T04:03:23.31180587Z
