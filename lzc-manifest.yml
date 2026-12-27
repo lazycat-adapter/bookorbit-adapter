@@ -89,8 +89,8 @@ application:
               downloadAnchor: true
 services:
   bookorbit:
-    # upstream: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:44a50616d3c37cc80afd64558b519605300bb757546a158a20d627cbf5455f79
-    image: registry.lazycat.cloud/peter/bookorbit/bookorbit:810dbf4d71b561da
+    # upstream: ghcr.io/bookorbit/bookorbit:3.14.0@sha256:ddf069ef99c421a85bb7ff4df0bab1d220d8c2752feb6dbdb8690cbd4180eb91
+    image: registry.lazycat.cloud/peter/bookorbit/bookorbit:4a99b89813a1156d
     depends_on:
       - postgres
     command: sh /lzcapp/pkg/content/start-bookorbit.sh

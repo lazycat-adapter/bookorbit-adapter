@@ -1,27 +1,184 @@
 version: 2
 source:
     kind: git
-    version: 3.13.0
-    ref: refs/tags/v3.13.0
-    revision: c79c0a58346e229905ce894886e9cfe1333302fc
-    tag: v3.13.0
-fingerprint: sha256:8f8100c495701f63893890639ed0698565aebf296e786bfdef9b42e73ea8ddd8
-status: submitted
+    version: 3.14.0
+    ref: refs/tags/v3.14.0
+    revision: d4463fbcbf0117da7fc669faf0642a3b81da0cde
+    tag: v3.14.0
+fingerprint: sha256:a5dd3f129cd950648785db0c3e2e39410b653211844499f81a38ba3784706929
+status: packaged
 images:
     - id: bookorbit
-      source_ref: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:44a50616d3c37cc80afd64558b519605300bb757546a158a20d627cbf5455f79
-      source_digest: sha256:44a50616d3c37cc80afd64558b519605300bb757546a158a20d627cbf5455f79
-      runtime_ref: registry.lazycat.cloud/peter/bookorbit/bookorbit:810dbf4d71b561da
+      source_ref: ghcr.io/bookorbit/bookorbit:3.14.0@sha256:ddf069ef99c421a85bb7ff4df0bab1d220d8c2752feb6dbdb8690cbd4180eb91
+      source_digest: sha256:ddf069ef99c421a85bb7ff4df0bab1d220d8c2752feb6dbdb8690cbd4180eb91
+      runtime_ref: registry.lazycat.cloud/peter/bookorbit/bookorbit:4a99b89813a1156d
     - id: postgres
       source_ref: docker.io/pgvector/pgvector:pg18@sha256:4ca949433a6a599383ad36180a0503062f6fbd3863ab5343e00309870436313f
       source_digest: sha256:4ca949433a6a599383ad36180a0503062f6fbd3863ab5343e00309870436313f
       runtime_ref: registry.lazycat.cloud/peter/pgvector/pgvector:97675cbd0515aa62
 application:
     package: cloud.lazycat.app.bookorbit
-    version: 3.13.0
-    lpk_sha256: 0ba19b1d574e4e21031ae0c6ac78258f76958313fde43c8d730f057a11f241a1
-    changelog: "Upstream 3.13.0\n## Highlights\n\n<div align=\"center\">\n\n<h1>\U0001F4F1 BookOrbit for Android is here!</h1>\n\n<p><strong>The official app is now on Google Play.</strong><br>Your ebooks, audiobooks, comics and PDFs, from your own server to your pocket.</p>\n\n<a href=\"https://play.google.com/store/apps/details?id=app.bookorbit.reader\"><img width=\"280\" alt=\"Get BookOrbit on Google Play\" src=\"https://github.com/user-attachments/assets/dd82b0f3-fa5a-4c0b-82e2-d26b8fa84bb9\" /></a>\n\n</div>\n\n<hr>\n\n- **BookOrbit for Android is on Google Play**: Read ebooks, PDFs and comics, listen to audiobooks and follow read-alongs from your own server. Download for offline use, and your place stays in step with the web, Kobo and KOReader. Get it on Google Play https://play.google.com/store/apps/details?id=app.bookorbit.reader\n\n<img width=\"900\" alt=\"The Android app: home, library, reader themes and audiobook player\" src=\"https://github.com/user-attachments/assets/6846178f-7519-43d3-abc4-9c57389c5729\" />\n<img width=\"900\" alt=\"The Android app: Constellations, achievements, reading activity and book requests\" src=\"https://github.com/user-attachments/assets/58951538-ffa7-47c3-b59a-13a308548774\" />\n\n<hr>\n\n- **Magazines get a place of their own**: Issues are ordered by issue date, and each magazine has its own page with a row for every year. Turn on \"Files are magazine issues\" for a library, and BookOrbit reads the magazine, date and number from folder and file names. <!-- icon: Newspaper -->\n\n<img width=\"600\" alt=\"The Magazines page with a card for each title\" src=\"https://github.com/user-attachments/assets/fb6090c0-b08a-42b5-827f-c2f37af1428c\" />\n<img width=\"600\" alt=\"One magazine with its issues grouped by year\" src=\"https://github.com/user-attachments/assets/03482994-3012-4662-bc60-f7a08111a6cc\" />\n<img width=\"600\" alt=\"The library setting that treats files as magazine issues\" src=\"https://github.com/user-attachments/assets/38de0934-f2e2-4420-8ad2-0fe95e644901\" />\n\n<hr>\n\n- **A new wordmark and galaxy sign-in pages**: BookOrbit has a mark of its own, with a galaxy for the O. Every sign-in page shows a galaxy drawn in the colours of the current theme, light or dark. The same galaxy is now the browser tab and app icon. <!-- icon: Sparkles -->\n\n<img width=\"340\" alt=\"The new BookOrbit wordmark with a galaxy for the O\" src=\"https://github.com/user-attachments/assets/29ba1567-4227-4ce3-9316-cc2e26d93655\" />\n<img width=\"340\" alt=\"The new wordmark on the light theme\" src=\"https://github.com/user-attachments/assets/6adbf882-ff43-4c20-91d8-9d9b07aa968a\" />\n<img width=\"600\" alt=\"The sign-in page with a galaxy beside the form\" src=\"https://github.com/user-attachments/assets/914ef0e3-634a-4ba6-91ae-d4ac37feae48\" />\n\n<hr>\n\n- **Rate books with CAWPILE**: Score characters, atmosphere, writing, plot, intrigue, logic and enjoyment, and BookOrbit sets the stars from the average. Filter, sort and build Smart Scopes from the scores. Turn it on in Settings, under Library Behavior. <!-- icon: Star -->\n\n<img width=\"600\" alt=\"The seven CAWPILE scores on a book page\" src=\"https://github.com/user-attachments/assets/28e4310a-3d97-49c1-93e6-1df63311643d\" />\n<img width=\"500\" alt=\"The CAWPILE score shown beside the star rating\" src=\"https://github.com/user-attachments/assets/b5a6016a-8f09-4720-8b05-dfd1b6281aac\" />\n<br>\n<img width=\"284\" alt=\"The CAWPILE fields in the filter list\" src=\"https://github.com/user-attachments/assets/6efb0740-862e-44f0-ad11-4323f2ffd9ba\" />\n<img width=\"500\" alt=\"A Smart Scope built on CAWPILE scores\" src=\"https://github.com/user-attachments/assets/4c849485-d92f-4e2a-9383-8c1319b0b2b1\" />\n\n<hr>\n\n- **A rebuilt dashboard**: New cards cover current reading, the yearly goal, streak, authors, series and more, each appearing as soon as it is ready. Arrange cards and shelves right on the page, with the spare ones waiting in a tray. <!-- icon: LayoutDashboard -->\n\n<img width=\"600\" alt=\"The new dashboard with reading, goal, streak, author and series cards\" src=\"https://github.com/user-attachments/assets/0f877a44-4090-453b-a096-d95d0e0ab06e\" />\n<img width=\"900\" alt=\"The tray of cards that can be added while editing the dashboard\" src=\"https://github.com/user-attachments/assets/cc56c848-ead8-4a78-974c-10fe41cdee2b\" />\n\n<hr>\n\n- **A new My Reading page**: Eleven cards each answer one question, from the reading calendar and books finished to the hours spent reading, where books tend to be put down and which devices are used. Each card states its takeaway under the title. <!-- icon: CalendarDays -->\n\n<img width=\"600\" alt=\"The reading calendar, books finished and reading rhythm\" src=\"https://github.com/user-attachments/assets/fbf82147-e61e-4983-93c5-512a20c36baf\" />\n<img width=\"600\" alt=\"Books in progress, hours by genre and the finished shelf\" src=\"https://github.com/user-attachments/assets/2fd7df7f-fe99-444f-a4e8-4729e4115a07\" />\n<img width=\"600\" alt=\"Time to finish, session length and reading by device\" src=\"https://github.com/user-attachments/assets/40e45aac-3f0d-466f-9b27-3d3a77770f36\" />\n\n<hr>\n\n- **A new Library Stats page**: See metadata gaps, formats, storage, genres, series, publication years, languages, narrators and more. Click a count to open the books behind it, which makes the ones that need work easy to find. <!-- icon: ChartPie -->\n\n<img width=\"600\" alt=\"Library totals and metadata health\" src=\"https://github.com/user-attachments/assets/c92eafa0-3b3f-41c8-82e8-eb0b437259be\" />\n<img width=\"600\" alt=\"Formats, storage, genres and series\" src=\"https://github.com/user-attachments/assets/61f8be6e-f48f-492e-88af-95a2f643f041\" />\n<img width=\"600\" alt=\"Publication years, book lengths, languages and narrators\" src=\"https://github.com/user-attachments/assets/d618754c-d2f3-4812-a3f6-bd8157e65574\" />\n<img width=\"600\" alt=\"Reading progress, authors and publishers\" src=\"https://github.com/user-attachments/assets/4b21c84c-4516-4763-a7ef-887ed8a591f0\" />\n\n<hr>\n\n- **Notifications that put problems first**: Anything waiting on a decision sits at the top with a button to act on it, and the rest is grouped by day. The panel opens beside the sidebar, or as a sheet on phones. Clearing can be undone, and every notification type is now translated. <!-- icon: Bell -->\n\n<img width=\"300\" alt=\"The notification panel with items that need attention at the top\" src=\"https://github.com/user-attachments/assets/f75bf018-286e-4b77-b26e-08dafc340a48\" />\n\n<hr>\n\n- **Bookmark PDF pages**: Mark a page from the toolbar or with the B key, add a title and a note, and find every bookmark in the new Marks tab of the web reader. <!-- icon: Bookmark -->\n\n<img width=\"600\" alt=\"Six page bookmarks listed beside a magazine in the PDF reader\" src=\"https://github.com/user-attachments/assets/893885c8-76f8-4ae4-bcc9-ddd3326e0cbc\" />\n\n<hr>\n\n- **See what a story guide holds**: The book page now shows whether a guide is ready and how many people, places, terms, ties and summaries it has, without revealing any of them. An optional cover badge, off by default, marks the books that have a guide. <!-- icon: Info -->\n\n<img width=\"600\" alt=\"A book page with its story guide card\" src=\"https://github.com/user-attachments/assets/0d669469-1068-46b5-b08c-dae64eb445f7\" />\n<img width=\"300\" alt=\"The story guide card with its counts\" src=\"https://github.com/user-attachments/assets/cf55e5e4-023f-491e-b16d-e8f7f759fdd3\" />\n\n<hr>\n\n\n\n## Before updating an existing installation\n\n> [!IMPORTANT]\n> **BookOrbit v3.13.0 does not require a PostgreSQL upgrade.** Keep your current database image when updating the app. A fresh installation with an empty database needs no repair.\n\n### Updating with Docker Compose\n\nWith the bundled Compose file and PostgreSQL already running, back up your database first. If you pin the app version, set `APP_IMAGE=ghcr.io/bookorbit/bookorbit:3.13.0` in `.env`. Run these commands from your Compose directory to update only BookOrbit.\n\n```bash\ndocker compose pull app\ndocker compose up -d --no-deps app\n```\n\nPulling the whole stack can also replace PostgreSQL. The `pgvector/pgvector:pg18` tag moved from Debian Bookworm to Trixie, changing how PostgreSQL sorts text even though it stayed on version 18. The new Compose file pins `pg18-trixie`. **Check [which image is running](https://github.com/bookorbit/bookorbit/blob/v3.13.0/docs/POSTGRES_COLLATION.md#before-changing-the-image) before switching an existing database to Trixie.** Switching can itself trigger the warning.\n\n### Already seeing “PostgreSQL reports a collation version mismatch”?\n\nv3.13.0 adds this warning for administrators, so it can reveal an earlier database image change. The warning alone does not mean your books are lost. Searches and sorting may give incorrect results until the affected indexes are rebuilt.\n\n1. [Check the database versions](https://github.com/bookorbit/bookorbit/blob/v3.13.0/docs/POSTGRES_COLLATION.md#check-the-database). If they match, skip the repair.\n2. If they differ, follow the [step-by-step repair guide](https://github.com/bookorbit/bookorbit/blob/v3.13.0/docs/POSTGRES_COLLATION.md#repair-a-confirmed-mismatch). Stop BookOrbit and anything else writing to the database, leave PostgreSQL running, and verify a backup before rebuilding the indexes.\n3. **Only refresh the recorded version after the rebuild succeeds.** Stop on any error. Changing the image tag alone cannot repair the indexes.\n\n---\n\n### Features\n\n* **annotations:** add page bookmarks to the PDF reader ([a8958c2](https://github.com/bookorbit/bookorbit/commit/a8958c2e8b26658284410a20d02333f592b6a1a8)) by @neonsolstice, closes [bookorbit/bookorbit-ios-support#190](https://github.com/bookorbit/bookorbit/issues/190)\n* **books:** add CAWPILE ratings with Smart Scope rules and sorts ([0f1eb32](https://github.com/bookorbit/bookorbit/commit/0f1eb327acc02c89f54a0a87eb0648c6ca1f5e5a)) by @neonsolstice\n* **books:** build story guides for Hungarian books ([#2365](https://github.com/bookorbit/bookorbit/issues/2365)) ([ca81dc6](https://github.com/bookorbit/bookorbit/commit/ca81dc67b71613ecfba5d5497b0ac95d65c86276)) by @FlyinPancake, closes [#2281](https://github.com/bookorbit/bookorbit/issues/2281)\n* **books:** show story guide info on the web without exposing guide content ([5caf66c](https://github.com/bookorbit/bookorbit/commit/5caf66c1f4109f44bc4914ef6f6ab82226806e94)) by @neonsolstice\n* **client:** add android app download links ([998a736](https://github.com/bookorbit/bookorbit/commit/998a736dda1f07f7760e3669fe8a12af3c04775d)) by @neonsolstice\n* **client:** add the galaxy wordmark and galaxy sign-in pages ([f588236](https://github.com/bookorbit/bookorbit/commit/f58823650d252364ce94749ed85fca429fb01262)) by @neonsolstice\n* **client:** rebuild the dashboard with streamed cards and on-page editing ([f159074](https://github.com/bookorbit/bookorbit/commit/f1590741a50cfe04a04e7e5ea6e906f7979466aa)) by @neonsolstice\n* **metadata:** add BnF to the bundled provider directory ([bfef15d](https://github.com/bookorbit/bookorbit/commit/bfef15df95e40903b417f1cdaeaf2b32b953041c)) by @neonsolstice\n* **notifications:** rebuild the panel and translate every notification type ([40756c2](https://github.com/bookorbit/bookorbit/commit/40756c27c38106469294be33785c5eb29c9090bd)) by @neonsolstice\n* **obsidian-sync:** add Obsidian vault sync tool ([#2482](https://github.com/bookorbit/bookorbit/issues/2482)) ([8c5e575](https://github.com/bookorbit/bookorbit/commit/8c5e5750f99334d129dbd523dd0f036cd6ee1a35)) by @Dukko\n* **read-aloud:** send the emissions stage to a remote ghost-story server ([#2353](https://github.com/bookorbit/bookorbit/issues/2353)) ([d20998f](https://github.com/bookorbit/bookorbit/commit/d20998febfa71b411c2b26be34fc54c7898d0bb3)) by @camerontaylor\n* **read-aloud:** use MMS for languages without a QuartzNet model ([#2497](https://github.com/bookorbit/bookorbit/issues/2497)) ([cff6c35](https://github.com/bookorbit/bookorbit/commit/cff6c35d2f8a0e28ac87721a142e05c4414b3659)) by @andersonimes, closes [#1975](https://github.com/bookorbit/bookorbit/issues/1975)\n* **reading-h\n\n…"
-packaged_at: 2026-12-17T04:03:00.409298542Z
+    version: 3.14.0
+    lpk_sha256: 2071e218264402077afe46937029401534be03c94b75c5c62581f151084ce4fb
+    changelog: |-
+        Upstream 3.14.0
+        ## Highlights
+
+        - **Discover books beyond your library**: Suggestions of books you do not own yet, from Audible and, when an admin turns it on, Goodreads. Find them on book pages, a dashboard shelf and a Discover page, seed them from a book, collection or Smart Scope, and request one without leaving the page. On the web and in iOS 1.16.0, for people given the Discover permission. <!-- icon: Compass -->
+
+        <p>
+        <img width="812" alt="The Discover page with suggestions for you" src="https://github.com/user-attachments/assets/beccc44c-5776-4e61-a019-c976c5fa673b" />
+        </p>
+
+        <p>
+        <img width="812" alt="The Beyond your library shelf on the dashboard" src="https://github.com/user-attachments/assets/013729a8-0174-4e10-b1cd-21d974bc1ab0" />
+        </p>
+
+        <p>
+        <img align="top" width="236" alt="Requesting a suggested book without leaving the page" src="https://github.com/user-attachments/assets/f6fb70b2-d116-46b8-b310-935bafdf2850" />
+        <img align="top" width="200" alt="Discover in the iPhone app" src="https://github.com/user-attachments/assets/74880c3a-7eec-4268-9fa6-375dbd2b1ee0" />
+        </p>
+
+        <hr>
+
+        - **A Timeline of everything you read**: Every reading day on one page, with a calendar to jump by, filters and an export. Sessions can be edited, moved or deleted, synced ones included, and on the web two attempts at a book can be merged into one. On the web and in iOS 1.16.0, which also has a new Reading Log. <!-- icon: CalendarClock -->
+
+        <p>
+        <img width="812" alt="The Timeline with reading days and a calendar" src="https://github.com/user-attachments/assets/be1005e6-2931-4155-a4d6-ac8b64bc5f36" />
+        </p>
+
+        <p>
+        <img align="top" width="405" alt="Editing a reading session" src="https://github.com/user-attachments/assets/97e90c71-f2b6-4b21-8011-74a09e6f14bc" />
+        <img align="top" width="195" alt="The Timeline in the iPhone app" src="https://github.com/user-attachments/assets/29dc0d66-939f-4e20-88a1-6bb1742785dd" />
+        <img align="top" width="195" alt="A book's Reading Log as day cards" src="https://github.com/user-attachments/assets/f2a6d86a-fa0f-4a8e-a065-03d7d8795657" />
+        </p>
+
+        <hr>
+
+        - **An audiobook player that stays with you**: The web player now keeps playing from page to page, comes back paused after a reload and answers the system's media controls. One now-playing bar carries audiobooks, text-to-speech and read-along, and speeds go up to 4x. Up Next is now kept on the server and shared with iOS 1.16.0. <!-- icon: AudioLines -->
+
+        <p>
+        <img width="812" alt="The now-playing bar on a library page" src="https://github.com/user-attachments/assets/054ab507-fdfb-463e-95b4-7811f1d0e38e" />
+        </p>
+
+        <p>
+        <img width="386" alt="Up Next kept on the server" src="https://github.com/user-attachments/assets/2f7e0afd-2056-418f-adfe-375bed7d17b3" />
+        </p>
+
+        <hr>
+
+        - **Ask for a narrator on audiobook requests**: An audiobook request can now name a narrator. Automatic downloads then take only a release that names them, and otherwise the request waits for a pick by hand. On the web and in iOS 1.16.0. <!-- icon: Mic -->
+
+        <p>
+        <img width="812" alt="An audiobook request with a narrator asked for" src="https://github.com/user-attachments/assets/e6f590f9-38b0-446c-a10d-bfbca5354f93" />
+        </p>
+
+        <p>
+        <img width="200" alt="Asking for a narrator in the iPhone app" src="https://github.com/user-attachments/assets/1e9cc4c1-785f-4b83-aa95-1d00274b3ab9" />
+        </p>
+
+        <hr>
+
+        - **KOReader works without a connection**: With Wi-Fi off, browse and search the books on the device and change their rating or status; changes are sent at the next sync. Syncs turn off the Wi-Fi they turned on, a newer position can say which device saved it, and custom headers get through gateways such as Cloudflare Access. Comes with plugin 2.7.0. <!-- icon: WifiOff -->
+
+        <p>
+        <img align="top" width="327" alt="The KOReader library showing the books on the device while offline" src="https://github.com/user-attachments/assets/c012afbe-446e-4020-be92-1f00b8cc839a" />
+        <img align="top" width="327" alt="A book page in KOReader while offline" src="https://github.com/user-attachments/assets/39018da1-22bf-4f0c-b840-5e64e0be7627" />
+        </p>
+
+        <hr>
+
+        - **New ways to read in the iOS app**: Scrolled ebooks now carry on from one chapter into the next, a Resume here flag marks the exact word to come back to, PDFs can turn right to left and take page bookmarks with a Notes panel, and a Left-handed tap zone layout keeps Next on the left. In iOS 1.16.0. <!-- icon: BookOpen -->
+
+        <p>
+        <img align="top" width="200" alt="A Resume here flag in an ebook" src="https://github.com/user-attachments/assets/dcb42480-c08d-4cec-a788-f4c5692454d0" />
+        <img align="top" width="200" alt="The Notes panel of a PDF with its bookmarks" src="https://github.com/user-attachments/assets/791c1b8c-d15c-450f-a263-47043d577a48" />
+        <img align="top" width="200" alt="The direction setting of a PDF set to right to left" src="https://github.com/user-attachments/assets/62114131-b830-46ac-8843-6b32b84d9478" />
+        <img align="top" width="200" alt="The Left-handed tap zone layout" src="https://github.com/user-attachments/assets/fe17892c-06ad-4046-8cae-1a3dd8b54edc" />
+        </p>
+
+        <hr>
+
+        - **Mark up PDFs, and more, in the iOS app**: iOS 1.15.0 highlights, underlines, strikes through and squiggles PDF text in ten colours, with notes. It also runs on iOS 18.4 and watchOS 11. A book's page puts Read, Read Along and Listen together, Constellations adds a reading timeline, and a series can be sorted from last to first and stays that way. <!-- icon: Highlighter -->
+
+        <p>
+        <img align="top" width="200" alt="PDF text marked up in several colours" src="https://github.com/user-attachments/assets/5a2589e6-9a57-4b1b-8699-4ce542d6f612" />
+        <img align="top" width="200" alt="A note on a PDF highlight" src="https://github.com/user-attachments/assets/c6e1abb2-7c11-4f3a-9c05-acb2775e11b9" />
+        <img align="top" width="200" alt="Read, Read Along and Listen on a book page" src="https://github.com/user-attachments/assets/7110bb1d-260b-43b8-bcac-e42391c58062" />
+        </p>
+
+        <p>
+        <img align="top" width="200" alt="The reading timeline in Constellations" src="https://github.com/user-attachments/assets/866575be-88a5-4a46-974f-de3fa0ac24d0" />
+        <img align="top" width="200" alt="A series sorted last to first" src="https://github.com/user-attachments/assets/ba3f5e3a-1204-4793-b7c1-bbc926f43803" />
+        </p>
+
+        <hr>
+
+        - **Magazines and CAWPILE ratings reach iOS**: iOS 1.16.0 gives magazines their own place, ordered by issue date, and rates books with the seven CAWPILE scores. On both web and iOS the CAWPILE average now gives half stars, so 9.0 is 4.5 stars. <!-- icon: Newspaper -->
+
+        <p>
+        <img align="top" width="200" alt="Magazines in the iPhone app" src="https://github.com/user-attachments/assets/b30fd1f7-c42e-4763-8788-00dd7b4f5903" />
+        <img align="top" width="200" alt="One magazine with its issues by year" src="https://github.com/user-attachments/assets/b41d26c6-06be-49fe-af67-c6ed440f0f34" />
+        <img align="top" width="200" alt="The CAWPILE scores of a book" src="https://github.com/user-attachments/assets/34df7357-65c6-4d99-a093-34ad8123d7db" />
+        </p>
+
+        <hr>
+
+        - **Titles and series in a natural order**: Books and series are filed under their significant words, and numbers inside titles sort by value. Choose Library Order (such as Hobbit, The) or Original Title Order under Settings > You > Display > Behavior, and edit a book's sort value by hand where it needs one. <!-- icon: ArrowDownAZ -->
+
+        <p>
+        <img width="812" alt="The Title order setting" src="https://github.com/user-attachments/assets/470905de-8af7-43b4-8033-5a8049640634" />
+        </p>
+
+        <p>
+        <img width="812" alt="A series whose numbered titles sort by value" src="https://github.com/user-attachments/assets/00468887-327c-423a-b9b1-6a96bde794d8" />
+        </p>
+
+        <hr>
+
+        - **Put a collection on the dashboard**: Any collection can now be a dashboard shelf, kept in the order books were added to it. Renaming a collection renames its shelf, and deleting it takes the shelf along. <!-- icon: LayoutDashboard -->
+
+        <p>
+        <img width="588" alt="A collection shown as a dashboard shelf" src="https://github.com/user-attachments/assets/4fbe0044-a07d-420c-8393-1b5ed4eb17dc" />
+        </p>
+
+        <hr>
+
+        - **Peek into any format**: A book with several formats can be looked through in any of them, from the book page, a card or a list, on the web and in iOS 1.16.0. On the web an audiobook can be peeked too, saving no position and counting no listening time, and a card's hover button can be Peek instead of Read. <!-- icon: Eye -->
+
+        <p>
+        <img align="top" width="270" alt="The Peek split button with a list of formats" src="https://github.com/user-attachments/assets/22a42b48-ed5e-4b11-81c2-11b83d3e5bb1" />
+        <img align="top" width="334" alt="The Peek submenu on a book card" src="https://github.com/user-attachments/assets/e8ef86a2-2984-4f2b-a7b2-a75e99341e2f" />
+        <img align="top" width="200" alt="The Peek submenu in the iPhone app" src="https://github.com/user-attachments/assets/517a424d-f8bb-44e6-aee0-d0cdc95f6e49" />
+        </p>
+
+        <hr>
+
+        - **Story guides in French, at hours you choose**: Story guides now work with French books. An admin can also limit builds to set hours of the day, so a local model or a shared subscription stays free the rest of the time. A build still running when the hours end keeps its finished work and carries on later. <!-- icon: Moon -->
+
+        <p>
+        <img width="600" alt="The setting for when story guide builds may run" src="https://github.com/user-attachments/assets/8ac6094d-94b1-4a7b-98bd-f22b27a30eb3" />
+        </p>
+
+        <hr>
+
+        ### Features
+
+        * **auth:** add turnstile magic-link check and public demo mode ([9e0ce83](https://github.com/bookorbit/bookorbit/commit/9e0ce834b02ec4874ee07560cf95204707f49e57)) by @neonsolstice
+        * **books:** add Discover for books beyond your library ([fe556d8](https://github.com/bookorbit/bookorbit/commit/fe556d8ee3e000256a0a299a99a6d9608970069c)) by @neonsolstice, closes [#2503](https://github.com/bookorbit/bookorbit/issues/2503) [#2168](https://github.com/bookorbit/bookorbit/issues/2168) [#2238](https://github.com/bookorbit/bookorbit/issues/2238)
+        * **books:** let audiobook requests ask for a narrator ([fb663cf](https://github.com/bookorbit/bookorbit/commit/fb663cf7ed057490cd0b417185825d1927db0df2)) by @neonsolstice, closes [#2616](https://github.com/bookorbit/bookorbit/issues/2616)
+        * **books:** let peek open any readable format ([2d4ee8d](https://github.com/bookorbit/bookorbit/commit/2d4ee8d2be74dad5b6e0bfb4eadfe22e6e170480)) by @neonsolstice
+        * **books:** let story guide builds run only at set hours ([1e09d3e](https://github.com/bookorbit/bookorbit/commit/1e09d3eec1366e9f0ee68f450bd697cc26ce7aab)) by @neonsolstice, closes [#2617](https://github.com/bookorbit/bookorbit/issues/2617)
+        * **books:** make the book card hover action configurable ([ea27260](https://github.com/bookorbit/bookorbit/commit/ea27260546d02408cbe62b591fc1a3c081ccf32d)) by @neonsolstice
+        * **books:** merge a reading attempt with the one before it ([7d44bbc](https://github.com/bookorbit/bookorbit/commit/7d44bbc57afcc609d015c00d4d2497c8865fef08)) by @neonsolstice, closes [#2662](https://github.com/bookorbit/bookorbit/issues/2662)
+        * **books:** request books inside Discover with a setup per library ([7b7582a](https://github.com/bookorbit/bookorbit/commit/7b7582a3c3ddfc8df270f322b780c7b67c462533)) by @neonsolstice
+        * **books:** turn CAWPILE scores into half stars ([6d24bf9](https://github.com/bookorbit/bookorbit/commit/6d24bf911b1c2eda33808b4c24b38aa28564c6d1)) by @neonsolstice, closes [#2648](https://github.com/bookorbit/bookorbit/issues/2648)
+        * **client:** add source-specific Discover rating filters ([8142ae3](https://github.com/bookorbit/bookorbit/commit/8142ae303e65ee8ac9aa5036c8da6146cf1c4afd)) by @neonsolstice
+        * **collections:** show a collection as a dashboard shelf ([4ecb849](https://github.com/bookorbit/bookorbit/commit/4ecb849ee4b00c91285198cbc83524d1299e54cb)) by @neonsolstice, closes [#2640](https://github.com/bookorbit/bookorbit/issues/2640)
+        * **cover:** add optional Google Books cover search ([eef2a21](https://github.com/bookorbit/bookorb
+
+        …
+packaged_at: 2026-12-27T21:06:42.309655853Z
 reviews:
     - id: 24588
       source:
